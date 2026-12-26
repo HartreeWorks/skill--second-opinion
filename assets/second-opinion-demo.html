@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>second-opinion demo</title>
+<style>
+body{margin:0;background:#e7e5e4;font-family:ui-monospace,"SF Mono",Menlo,monospace;}
+.term{width:860px;margin:24px;background:#1c1917;color:#e7e5e4;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden}
+.bar{background:#292524;padding:10px 14px;display:flex;gap:8px;align-items:center}
+.bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bar span{color:#a8a29e;font-size:13px;margin-left:10px}
+.body{padding:18px 22px 22px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.you{color:#5eead4}.dim{color:#a8a29e}.hd{color:#fde68a;font-weight:600}b{color:#fafaf9}
+</style></head><body><div class="term">
+<div class="bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i><span>claude — blog-migration</span></div>
+<div class="body"><span class="you">&gt; /second-opinion Is this migration plan safe to run next week?</span>
+
+<span class="dim">⏺ Asking Codex to review plan.md and the conversation…</span>
+
+<span class="hd">Second opinion from Codex (gpt-6.3-astra):</span>
+
+<b>No—don’t switch DNS next week on this plan.</b> The migration itself is reasonable, but the plan lacks three essential safeguards.
+
+1. <b>Verify URL parity.</b> Jekyll can generate URLs from global permalink settings, so individual permalink fields are insufficient. Inventory the existing site's URLs and automatically compare them against the Astro build.
+2. <b>Rehearse the conversion.</b> Deploy a staging site first. Check all 240 posts for missing content, broken images, Liquid tags, internal links and metadata. Verify feeds, redirects and the sitemap.
+3. <b>Make rollback possible.</b> Keep the Jekyll repository and existing host intact. Lower DNS TTL in advance, verify HTTPS, document rollback triggers and switch early in a staffed working day. Archive the old repository after a stable observation period.
+
+The week-long publishing freeze is probably unnecessary. Make the conversion repeatable and freeze publishing only for the final synchronisation.</div></div></body></html>
